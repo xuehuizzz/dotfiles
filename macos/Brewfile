@@ -31,6 +31,7 @@ cask "iina"
 cask "orbstack"
 cask "pearcleaner"
 cask "sublime-text"
+cask "tailscale-app"
 cask "visual-studio-code"
 
 # mas
