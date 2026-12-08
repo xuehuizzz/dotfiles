@@ -116,6 +116,8 @@
   pop = stash pop
 
   # 只读、安全的可以留
+  # 查看指定文件的提交版本, 倒序输出
+  flog = log --pretty=format:'%h | %an | %ad | %s' --date=iso -- 
   hist = log --pretty=format:'%h %ad | %s%d [%an]' --graph --date=short
   lg = !git --no-pager log --pretty=format:'%h %ad | %s%d [%an]' --graph --date=short
   lga = !git --no-pager log --all --pretty=format:'%h %ad | %s%d [%an]' --graph --date=short
