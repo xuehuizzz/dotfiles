@@ -121,7 +121,7 @@
 
   # 只读、安全的可以留
   # 实时追踪文件变更历史, 倒序输出
-  flog = log --follow --pretty=format:'%h | %an | %ad | %s' --date=iso -- 
+  flog = log --follow --name-status --pretty=format:'%h | %an | %ad | %s' --date=iso --
   # 图形化查看提交历史
   hist = log --pretty=format:'%h %ad | %s%d [%an]' --graph --date=short
   # 输出完整log, 与 hist相似
