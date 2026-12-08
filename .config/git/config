@@ -116,16 +116,23 @@
   pop = stash pop
 
   # 只读、安全的可以留
-  # 查看指定文件的提交版本, 倒序输出
+  # 实时追踪文件变更历史, 倒序输出
   flog = log --follow --pretty=format:'%h | %an | %ad | %s' --date=iso -- 
+  # 图形化查看提交历史
   hist = log --pretty=format:'%h %ad | %s%d [%an]' --graph --date=short
+  # 输出完整log, 与 hist相似
   lg = !git --no-pager log --pretty=format:'%h %ad | %s%d [%an]' --graph --date=short
+  # 查看所有分支的提交历史
   lga = !git --no-pager log --all --pretty=format:'%h %ad | %s%d [%an]' --graph --date=short
+  # 带颜色的 Git 提交树
   tree = log --graph --decorate --all --pretty=format:'%C(auto)%h %ad | %s %d [%an]' --date=short
+  # 按照最近提交时间排序分支
   brs = branch --sort=-committerdate
-
+  # 查看 Git 对象类型
   type = cat-file -t
+  # 查看 Git 对象原始内容
   dump = cat-file -p
+  # 查看所有 Git 别名
   aliases = !git config --get-regexp ^alias\\. | sed -e s/^alias\\.// -e s/\\ /\\ =\\ /
 
 [filter "lfs"]
