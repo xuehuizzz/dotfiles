@@ -20,7 +20,7 @@ git checkout branch_name  # 切换分支, git checkout -b name 新建并切换�
 git merge branch_name  # 把指定分支合并到当前分支
 git remote rename old_name new_name  # 远程仓库重命名
 git remote rm name  # 删除远程仓库
-
+git show <提交哈希>:<文件路径>  # 查看指定提交的文件内容  git show a1b2c3d:src/app.py
 ```
 
 ## 推送冲突
