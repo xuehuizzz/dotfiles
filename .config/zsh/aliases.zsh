@@ -25,10 +25,32 @@ alias wgetc="wget -c"                                      # 续传; 不覆盖 w
 # 注意: 覆盖 nc 可能破坏 -l 监听等用法, 若需原始 nc 使用 \nc 或 command nc
 alias ncz="nc -zv"                                         # 端口连通性测试: ncz myserver.com 22
 
-# 压缩 (.tar.gz 带 -z;  .tar.bz2 用 -j)
-# 过滤文件内容在前:  tar --exclude='.venv' --exclude='.git' -czvf xxx.tar.gz xxx
-alias tarc="COPYFILE_DISABLE=1 tar -czvf"                  # tarc xxx.tar.gz file1 folder1
-alias tarx="tar -xzvf"                                     # tarx xxx.tar.gz
+# 压缩 (.tar.gz 带 -z;  .tar.bz2 用 -j), 过滤文件内容在前:  tar --exclude='.venv' --exclude='.git' -czvf xxx.tar.gz xxx
+# tar 排除规则：集中管理
+_tar_excludes=(
+    '.DS_Store'
+    '._*'
+    '__MACOSX'
+    '.Spotlight-V100'
+    '.Trashes'
+    '.fseventsd'
+    '.AppleDouble'
+    'Thumbs.db'
+    'desktop.ini'
+)
+
+# tar.gz 压缩：自动排除指定文件
+tarc() {
+    local -a excludes
+    local item
+
+    for item in "${_tar_excludes[@]}"; do
+        excludes+=(--exclude="$item")
+    done
+
+    COPYFILE_DISABLE=1 command tar "${excludes[@]}" -czvf "$@"
+}
+alias tarx="tar -xzvf"
 
 # jupyter (后台运行, 日志写入缓存目录而非 cwd)
 jupyter() {
